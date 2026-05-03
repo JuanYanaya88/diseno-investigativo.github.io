@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Diseños de Investigación | Juan David Yanayaco Sáenz</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --white:   #ffffff;
+    --black:   #0d0d0d;
+    --gray-100: #f4f4f4;
+    --gray-200: #e8e8e8;
+    --gray-400: #aaaaaa;
+    --gray-600: #555555;
+    --red:     #c0392b;
+    --blue:    #1a3a5c;
+    --teal:    #1a6b6b;
+    --rule:    #e2e2e2;
+  }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.72;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    background: var(--black);
+    color: var(--white);
+    padding: 80px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* thin horizontal scan lines for texture */
+  .masthead::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      180deg,
+      rgba(255,255,255,.025) 0px,
+      rgba(255,255,255,.025) 1px,
+      transparent 1px,
+      transparent 32px
+    );
+    pointer-events: none;
+  }
+
+  .masthead-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .masthead-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .masthead-label::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 2px;
+    background: var(--red);
+  }
+
+  .masthead h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    font-weight: 400;
+    line-height: .95;
+    letter-spacing: .01em;
+    margin-bottom: 32px;
+  }
+
+  /* the red highlight word — inspired by Deno's "PLI" in red */
+  .masthead h1 .hl {
+    color: var(--red);
+  }
+
+  .masthead-desc {
+    font-size: 1rem;
+    color: rgba(255,255,255,.6);
+    max-width: 560px;
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 36px;
+  }
+
+  .masthead-byline {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .byline-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+    color: var(--white);
+  }
+
+  .byline-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.45);
+    padding: 4px 10px;
+    border: 1px solid rgba(255,255,255,.18);
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--white);
+    border-bottom: 1.5px solid var(--black);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+  }
+
+  nav a {
+    display: block;
+    padding: 14px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--gray-600);
+    white-space: nowrap;
+    border-bottom: 2.5px solid transparent;
+    transition: color .18s, border-color .18s;
+  }
+
+  nav a:hover { color: var(--black); border-bottom-color: var(--red); }
+
+  /* ── LAYOUT ── */
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+  section { padding: 80px 0; }
+  section + section { border-top: 1.5px solid var(--rule); }
+
+  /* ── SECTION HEADER ── */
+  .sec-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 28px;
+    color: var(--black);
+  }
+
+  h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 12px;
+    color: var(--black);
+  }
+
+  p { margin-bottom: 18px; color: var(--gray-600); font-weight: 300; }
+  p:last-child { margin-bottom: 0; }
+  p strong { color: var(--black); font-weight: 500; }
+
+  /* ── HERO CARDS (intro) ── */
+  .hero-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1.5px solid var(--black);
+    margin-top: 48px;
+  }
+
+  .hero-card {
+    padding: 32px 28px;
+    border-right: 1.5px solid var(--black);
+  }
+
+  .hero-card:last-child { border-right: none; }
+
+  .hero-card-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    display: inline-block;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .tag-q   { background: var(--blue); color: #fff; }
+  .tag-ql  { background: #5b1a6f; color: #fff; }
+  .tag-mix { background: var(--teal); color: #fff; }
+
+  .hero-card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .hero-card p  { font-size: .88rem; margin: 0; }
+
+  /* ── BLOCKQUOTE ── */
+  blockquote {
+    border-left: 3px solid var(--black);
+    padding: 18px 28px;
+    margin: 36px 0;
+    background: var(--gray-100);
+  }
+
+  blockquote p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.08rem;
+    font-style: italic;
+    color: var(--black);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  blockquote cite {
+    display: block;
+    margin-top: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .08em;
+    color: var(--gray-400);
+    font-style: normal;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .hbox {
+    border: 1.5px solid var(--rule);
+    border-left: 4px solid var(--black);
+    background: var(--gray-100);
+    padding: 22px 26px;
+    margin: 28px 0;
+  }
+
+  .hbox-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 10px;
+  }
+
+  .hbox p { font-size: .92rem; margin: 0; }
+
+  /* ── ACCORDION ── */
+  .accord {
+    border: 1.5px solid var(--rule);
+    margin-bottom: 10px;
+  }
+
+  .accord-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s;
+    background: var(--white);
+  }
+
+  .accord-head:hover { background: var(--gray-100); }
+
+  .accord-head h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    flex: 1;
+    color: var(--black);
+  }
+
+  .accord-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    flex-shrink: 0;
+  }
+
+  .accord-arrow {
+    color: var(--gray-400);
+    font-size: .85rem;
+    transition: transform .25s;
+    flex-shrink: 0;
+  }
+
+  .accord.open .accord-arrow { transform: rotate(180deg); }
+
+  .accord-body {
+    display: none;
+    padding: 0 22px 22px;
+    border-top: 1px solid var(--rule);
+    background: var(--white);
+  }
+
+  .accord.open .accord-body { display: block; }
+
+  .accord-body p { margin-top: 16px; font-size: .93rem; }
+  .accord-body ul { margin: 10px 0 0 20px; }
+  .accord-body li { margin-bottom: 6px; font-size: .92rem; color: var(--gray-600); }
+
+  /* ── TABLE ── */
+  .tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 32px 0;
+    font-size: .88rem;
+  }
+
+  .tbl th {
+    padding: 13px 16px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--black);
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .tbl th.th-q  { background: var(--blue); }
+  .tbl th.th-ql { background: #5b1a6f; }
+
+  .tbl td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    color: var(--gray-600);
+    font-weight: 300;
+  }
+
+  .tbl td:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    font-weight: 400;
+  }
+
+  .tbl tr:nth-child(even) td { background: var(--gray-100); }
+
+  /* ── ARTICLE CARDS ── */
+  .art-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 20px;
+    margin-top: 36px;
+  }
+
+  .art-card {
+    border: 1.5px solid var(--rule);
+    padding: 26px;
+    background: var(--white);
+    transition: border-color .2s;
+  }
+
+  .art-card:hover { border-color: var(--black); }
+
+  .art-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+
+  .type-q   { background: rgba(26,58,92,.08);  color: var(--blue); }
+  .type-ql  { background: rgba(91,26,111,.08); color: #5b1a6f; }
+  .type-mix { background: rgba(26,107,107,.1); color: var(--teal); }
+
+  .art-card h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    color: var(--black);
+  }
+
+  .art-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem;
+    color: var(--gray-400);
+    margin-bottom: 12px;
+    letter-spacing: .04em;
+  }
+
+  .art-desc { font-size: .87rem; color: var(--gray-600); margin-bottom: 14px; font-weight: 300; }
+
+  .art-detail {
+    font-size: .82rem;
+    background: var(--gray-100);
+    padding: 9px 13px;
+    margin-bottom: 8px;
+    color: var(--black);
+    border-left: 3px solid var(--rule);
+  }
+
+  .art-detail:last-child { margin-bottom: 0; }
+
+  .art-detail strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .65rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 3px;
+    font-weight: 500;
+  }
+
+  /* ── TECHNIQUES GRID ── */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    border: 1.5px solid var(--rule);
+    margin-top: 32px;
+  }
+
+  .tech-item {
+    padding: 24px 20px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .tech-item:nth-child(3n) { border-right: 1.5px solid var(--rule); }
+
+  .tech-item h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: .92rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--black);
+  }
+
+  .tech-item p { font-size: .82rem; margin: 0; }
+
+  /* ── VIDEO SECTION ── */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 36px;
+  }
+
+  .video-wrap { border: 1.5px solid var(--rule); overflow: hidden; }
+
+  .video-wrap iframe {
+    width: 100%;
+    aspect-ratio: 16/9;
+    display: block;
+    border: none;
+  }
+
+  .video-info {
+    padding: 18px 20px;
+    border-top: 1.5px solid var(--rule);
+  }
+
+  .video-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .65rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 6px;
+  }
+
+  .video-info h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: .92rem;
+    font-weight: 500;
+    color: var(--black);
+    margin-bottom: 4px;
+  }
+
+  .video-info p { font-size: .8rem; margin: 0; }
+
+  /* ── LINKS ── */
+  .links-list { list-style: none; margin-top: 24px; border-top: 1.5px solid var(--rule); }
+
+  .links-list li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .link-cat {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .65rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    background: var(--black);
+    color: var(--white);
+    padding: 3px 8px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .links-list a {
+    color: var(--black);
+    font-weight: 500;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 3px;
+    border-bottom: 1px solid var(--rule);
+    transition: border-color .15s;
+  }
+
+  .links-list a:hover { border-bottom-color: var(--red); color: var(--red); }
+  .links-list small { color: var(--gray-400); font-size: .8rem; font-weight: 300; }
+
+  /* ── REFERENCES (dark section) ── */
+  .section-dark {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .section-dark h2 { color: var(--white); }
+  .section-dark .sec-eyebrow { color: var(--gray-400); }
+  .section-dark p { color: rgba(255,255,255,.55); }
+
+  .ref-item {
+    border-left: 2px solid rgba(255,255,255,.15);
+    padding: 12px 20px;
+    margin-bottom: 12px;
+    font-size: .87rem;
+    line-height: 1.65;
+    color: rgba(255,255,255,.65);
+    font-weight: 300;
+    background: rgba(255,255,255,.03);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0a0a0a;
+    color: rgba(255,255,255,.3);
+    text-align: center;
+    padding: 32px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border-top: 1.5px solid #222;
+  }
+
+  footer span { color: rgba(255,255,255,.55); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 780px) {
+    .wrap { padding: 0 20px; }
+    .masthead { padding: 60px 20px 48px; }
+    .hero-cards { grid-template-columns: 1fr; }
+    .hero-card { border-right: none; border-bottom: 1.5px solid var(--black); }
+    .hero-card:last-child { border-bottom: none; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-label">Blog Académico — Metodología de la Investigación</div>
+    <h1>DISEÑOS DE<br><span class="hl">INVES</span>TIGACIÓN<br>CIENTÍFICA</h1>
+    <p class="masthead-desc">Una guía sobre los enfoques cuantitativo, cualitativo y mixto: fundamentos, tipologías, artículos académicos y recursos para profundizar.</p>
+    <div class="masthead-byline">
+      <span class="byline-name">Juan David Yanayaco Sáenz</span>
+      <span class="byline-role">Ingeniería en Ciencia de Datos</span>
+      <span class="byline-role">2025 – 2026</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#intro">Introducción</a>
+    <a href="#conceptos">Conceptos</a>
+    <a href="#cuantitativo">Cuantitativo</a>
+    <a href="#cualitativo">Cualitativo</a>
+    <a href="#comparacion">Comparación</a>
+    <a href="#articulos">Artículos</a>
+    <a href="#tecnicas">Técnicas</a>
+    <a href="#videos">Videos</a>
+    <a href="#recursos">Recursos</a>
+    <a href="#referencias">Referencias</a>
+  </div>
+</nav>
+
+
+<!-- INTRODUCCIÓN -->
+<section id="intro">
+  <div class="wrap">
+    <div class="sec-eyebrow">01 — Introducción</div>
+    <h2>Por qué importan los diseños de investigación</h2>
+    <p>El diseño de investigación es la hoja de ruta que orienta todo el proceso científico. Determina cómo se recolectarán los datos, con qué herramientas, bajo qué lógica y hacia qué tipo de conclusiones. Sin un diseño bien definido, la investigación pierde rigor, coherencia y credibilidad.</p>
+    <p>Hernández-Sampieri y Mendoza (2018) señalan que el diseño no es un trámite burocrático sino la columna vertebral del proceso investigativo: es la decisión sobre <strong>cómo</strong> se va a responder la pregunta de investigación. Esta elección depende del problema, los objetivos, el enfoque epistemológico del investigador y los recursos disponibles.</p>
+
+    <blockquote>
+      <p>"El término diseño se refiere al plan o estrategia concebido para obtener la información que se desea con el fin de responder al planteamiento del problema."</p>
+      <cite>— Hernández-Sampieri, R. &amp; Mendoza Torres, C. P. (2018). Metodología de la investigación, p. 152.</cite>
+    </blockquote>
+
+    <p>Este blog aborda los tres grandes enfoques — cuantitativo, cualitativo y mixto — con sus características, tipologías, diferencias, ejemplos de artículos reales publicados en bases académicas y recursos audiovisuales para profundizar.</p>
+
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hero-card-tag tag-q">Cuantitativo</div>
+        <h3>Medir y generalizar</h3>
+        <p>Basado en el positivismo. Busca cuantificar fenómenos, probar hipótesis y producir resultados generalizables mediante estadística inferencial.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-tag tag-ql">Cualitativo</div>
+        <h3>Comprender e interpretar</h3>
+        <p>Basado en el interpretativismo. Busca comprender significados, experiencias y contextos desde la perspectiva de los participantes.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-tag tag-mix">Mixto</div>
+        <h3>Integrar ambos mundos</h3>
+        <p>Combina elementos cuantitativos y cualitativos en un mismo estudio para obtener una comprensión más completa del fenómeno estudiado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CONCEPTOS CLAVE -->
+<section id="conceptos">
+  <div class="wrap">
+    <div class="sec-eyebrow">02 — Conceptos Clave</div>
+    <h2>Fundamentos del diseño de investigación</h2>
+    <p>Antes de elegir un diseño, es fundamental comprender los conceptos que lo estructuran. Ñaupas et al. (2018) describen el diseño de investigación como el conjunto de decisiones metodológicas que anticipan <strong>qué</strong> se observará, <strong>cómo</strong> se medirá y <strong>cuándo</strong> se recolectarán los datos.</p>
+
+    <div class="hbox">
+      <div class="hbox-title">Variables y su rol en el diseño</div>
+      <p>En los diseños cuantitativos se distingue claramente entre <strong>variable independiente</strong> (la causa o factor manipulado) y <strong>variable dependiente</strong> (el efecto o resultado medido). Esta relación es la base de los diseños experimentales. En los diseños cualitativos, en cambio, no se habla de variables sino de <strong>categorías</strong>, <strong>temas</strong> y <strong>significados</strong> que emergen de los datos.</p>
+    </div>
+
+    <p>Otro concepto fundamental es el de <strong>validez</strong>: interna (¿el diseño permite atribuir el efecto a la causa correcta?) y externa (¿los resultados son generalizables?). También la <strong>confiabilidad</strong> — que un instrumento aplicado en condiciones similares arroje resultados consistentes — y la <strong>credibilidad</strong> en el caso cualitativo, que se refiere a que los hallazgos reflejan genuinamente la perspectiva de los participantes.</p>
+
+    <p>Finalmente, el concepto de <strong>triangulación</strong> es clave especialmente en los diseños mixtos: consiste en usar múltiples fuentes, métodos o investigadores para validar los hallazgos y reducir el sesgo de cualquier enfoque único.</p>
+  </div>
+</section>
+
+
+<!-- CUANTITATIVO -->
+<section id="cuantitativo">
+  <div class="wrap">
+    <div class="sec-eyebrow">03 — Enfoque Cuantitativo</div>
+    <h2>Diseños de investigación cuantitativos</h2>
+    <p>Hernández-Sampieri y Mendoza (2018) clasifican los diseños cuantitativos en dos grandes grupos: <strong>experimentales</strong> y <strong>no experimentales</strong>. Esta distinción define el nivel de control que tiene el investigador sobre las variables y, por tanto, el tipo de conclusiones que puede extraer.</p>
+
+    <div class="accord open" onclick="toggleAccord(this)">
+      <div class="accord-head">
+        <h3>Diseños Experimentales</h3>
+        <span class="accord-badge tag-q">Cuantitativo</span>
+        <span class="accord-arrow">▼</span>
+      </div>
+      <div class="accord-body">
+        <p>En los diseños experimentales, el investigador <strong>manipula deliberadamente</strong> al menos una variable independiente para observar su efecto sobre la variable dependiente, mientras controla otras variables extrañas. Se requiere asignación aleatoria de participantes a grupos.</p>
+        <ul>
+          <li><strong>Experimento puro:</strong> asignación aleatoria, grupo control y grupo experimental. Alta validez interna.</li>
+          <li><strong>Cuasiexperimento:</strong> sin asignación aleatoria; los grupos ya están formados. Útil cuando no es ético o posible aleatorizar.</li>
+          <li><strong>Preexperimento:</strong> diseño de un solo grupo, sin grupo de comparación. Tiene limitada capacidad inferencial.</li>
+        </ul>
+        <p><em>Ejemplo:</em> Evaluar si un programa de intervención nutricional reduce el índice de masa corporal en adolescentes, comparando un grupo intervenido con otro que no lo recibe.</p>
+      </div>
+    </div>
+
+    <div class="accord" onclick="toggleAccord(this)">
+      <div class="accord-head">
+        <h3>Diseños No Experimentales — Transversales</h3>
+        <span class="accord-badge tag-q">Cuantitativo</span>
+        <span class="accord-arrow">▼</span>
+      </div>
+      <div class="accord-body">
+        <p>No se manipula ninguna variable. Se observa el fenómeno <strong>en un momento único</strong> en el tiempo. Son los diseños más frecuentes en ciencias sociales y de la salud.</p>
+        <ul>
+          <li><strong>Descriptivos:</strong> miden o describen variables en una población.</li>
+          <li><strong>Correlacionales:</strong> evalúan la relación entre dos o más variables.</li>
+          <li><strong>Correlacional-causales:</strong> buscan relaciones de causalidad sin manipulación experimental. Requieren precaución interpretativa.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accord" onclick="toggleAccord(this)">
+      <div class="accord-head">
+        <h3>Diseños No Experimentales — Longitudinales</h3>
+        <span class="accord-badge tag-q">Cuantitativo</span>
+        <span class="accord-arrow">▼</span>
+      </div>
+      <div class="accord-body">
+        <p>Se recolectan datos <strong>en múltiples momentos</strong> para analizar cambios y evoluciones en el tiempo. Son más costosos pero ofrecen evidencia de trayectorias y tendencias.</p>
+        <ul>
+          <li><strong>De tendencia (trend):</strong> estudian cambios en poblaciones generales con muestras distintas en cada medición.</li>
+          <li><strong>De evolución de grupo (cohort):</strong> siguen a un subgrupo específico a través del tiempo.</li>
+          <li><strong>Panel:</strong> los mismos participantes son medidos repetidamente. Mayor potencia analítica, pero mayor riesgo de deserción muestral.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CUALITATIVO -->
+<section id="cualitativo">
+  <div class="wrap">
+    <div class="sec-eyebrow">04 — Enfoque Cualitativo</div>
+    <h2>Diseños de investigación cualitativos</h2>
+    <p>Los diseños cualitativos buscan comprender la realidad desde adentro: desde los significados que los propios actores le asignan a sus experiencias. Su lógica es <strong>inductiva</strong> — de los datos emerge la teoría — y su diseño es <strong>flexible y emergente</strong>, lo que no implica falta de rigor sino un tipo de rigor diferente.</p>
+
+    <div class="accord open" onclick="toggleAccord(this)">
+      <div class="accord-head">
+        <h3>Teoría Fundamentada (Grounded Theory)</h3>
+        <span class="accord-badge tag-ql">Cualitativo</span>
+        <span class="accord-arrow">▼</span>
+      </div>
+      <div class="accord-body">
+        <p>Desarrollada por Glaser y Strauss, busca <strong>generar teoría directamente desde los datos</strong>, sin partir de hipótesis previas. El investigador realiza entrevistas o recolecta datos, los codifica sistemáticamente y va construyendo categorías que emergen del material empírico hasta alcanzar la saturación teórica.</p>
+        <p><em>Aplicación típica:</em> Comprender los procesos psicológicos que atraviesan los emprendedores durante el fracaso de su empresa.</p>
+      </div>
+    </div>
+
+    <div class="accord" onclick="toggleAccord(this)">
+      <div class="accord-head">
+        <h3>Etnografía</h3>
+        <span class="accord-badge tag-ql">Cualitativo</span>
+        <span class="accord-arrow">▼</span>
+      </div>
+      <div class="accord-body">
+        <p>El investigador <strong>se sumerge en el contexto natural</strong> del grupo que estudia durante un período prolongado, participando de su vida cotidiana y documentando prácticas culturales, valores y relaciones sociales. Requiere gran compromiso de tiempo y reflexividad del investigador sobre su propio rol.</p>
+        <p><em>Aplicación típica:</em> Estudiar las prácticas de comunicación y liderazgo en una comunidad indígena rural.</p>
+      </div>
+    </div>
+
+    <div class="accord" onclick="toggleAccord(this)">
+      <div class="accord-head">
+        <h3>Fenomenología</h3>
+        <span class="accord-badge tag-ql">Cualitativo</span>
+        <span class="accord-arrow">▼</span>
+      </div>
+      <div class="accord-body">
+        <p>Se centra en comprender la <strong>esencia de la experiencia vivida</strong> de los participantes frente a un fenómeno. No busca generalizaciones sino la descripción profunda de lo que significa para las personas haber vivido algo — un diagnóstico, una pérdida, un logro.</p>
+        <p><em>Aplicación típica:</em> ¿Qué significa para los enfermeros cuidar a pacientes terminales en UCI?</p>
+      </div>
+    </div>
+
+    <div class="accord" onclick="toggleAccord(this)">
+      <div class="accord-head">
+        <h3>Estudio de Caso</h3>
+        <span class="accord-badge tag-ql">Cualitativo</span>
+        <span class="accord-arrow">▼</span>
+      </div>
+      <div class="accord-body">
+        <p>Examina en profundidad <strong>un caso específico</strong> (una persona, organización, comunidad o programa) usando múltiples fuentes de evidencia: documentos, entrevistas, observación. Permite capturar la complejidad de fenómenos en su contexto real.</p>
+        <p><em>Aplicación típica:</em> Análisis de la implementación de un programa de inclusión digital en una institución educativa pública.</p>
+      </div>
+    </div>
+
+    <div class="accord" onclick="toggleAccord(this)">
+      <div class="accord-head">
+        <h3>Investigación-Acción</h3>
+        <span class="accord-badge tag-ql">Cualitativo</span>
+        <span class="accord-arrow">▼</span>
+      </div>
+      <div class="accord-body">
+        <p>Combina <strong>investigación y transformación social</strong>. Los participantes son co-investigadores que identifican un problema en su propia comunidad o práctica, diseñan una intervención, la implementan y la evalúan en ciclos reflexivos. Es el diseño preferido en educación y trabajo comunitario.</p>
+        <p><em>Aplicación típica:</em> Docentes que investigan y transforman sus propias prácticas pedagógicas para mejorar la comprensión lectora.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- COMPARACIÓN -->
+<section id="comparacion">
+  <div class="wrap">
+    <div class="sec-eyebrow">05 — Comparación</div>
+    <h2>Semejanzas y diferencias entre los enfoques</h2>
+    <p>Una comprensión profunda de los diseños de investigación exige no solo conocer cada enfoque de forma aislada, sino entender cómo se relacionan entre sí. Existen tanto diferencias fundamentales como puntos de convergencia importantes.</p>
+
+    <div class="hbox">
+      <div class="hbox-title">Semejanzas clave</div>
+      <p>Ambos enfoques parten de un <strong>problema claramente delimitado</strong>, requieren <strong>revisión bibliográfica rigurosa</strong>, definen <strong>objetivos de investigación</strong> que orientan el proceso, aplican criterios de rigor metodológico — validez en cuantitativo, credibilidad en cualitativo — y concluyen con la <strong>divulgación de resultados</strong> mediante informes, artículos o ponencias.</p>
+    </div>
+
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Criterio</th>
+          <th class="th-q">Cuantitativo</th>
+          <th class="th-ql">Cualitativo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Lógica</td><td>Deductiva: de la teoría a los datos</td><td>Inductiva: de los datos a la teoría</td></tr>
+        <tr><td>Hipótesis</td><td>Formuladas antes de recolectar datos</td><td>Emergen durante el proceso</td></tr>
+        <tr><td>Muestra</td><td>Grande y representativa; muestreo probabilístico</td><td>Pequeña e intencional; muestreo teórico</td></tr>
+        <tr><td>Datos</td><td>Numéricos, medibles, estandarizados</td><td>Textuales, narrativos, visuales</td></tr>
+        <tr><td>Instrumentos</td><td>Encuestas, tests, escalas validadas</td><td>Entrevistas, grupos focales, observación</td></tr>
+        <tr><td>Análisis</td><td>Estadístico (SPSS, R, Python)</td><td>Interpretativo (Atlas.ti, NVivo, manual)</td></tr>
+        <tr><td>Rol del investigador</td><td>Neutral y distante del objeto</td><td>Parte activa, reconoce su subjetividad</td></tr>
+        <tr><td>Estructura</td><td>Lineal: cada fase se completa antes de la siguiente</td><td>Circular y flexible: se pueden retomar etapas</td></tr>
+        <tr><td>Resultado</td><td>Generalizaciones estadísticas</td><td>Comprensión profunda de contextos específicos</td></tr>
+        <tr><td>Base epistemológica</td><td>Positivismo / post-positivismo</td><td>Interpretativismo / constructivismo</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- ARTÍCULOS ACADÉMICOS -->
+<section id="articulos">
+  <div class="wrap">
+    <div class="sec-eyebrow">06 — Artículos Académicos</div>
+    <h2>Investigaciones reales publicadas en bases de datos</h2>
+    <p>A continuación se presentan ejemplos de artículos publicados entre 2019 y 2023 que ilustran la aplicación de distintos diseños de investigación. Estos estudios provienen de bases de datos como Scopus, Redalyc y PubMed, y han sido seleccionados por su claridad metodológica.</p>
+
+    <div class="art-grid">
+
+      <div class="art-card">
+        <div class="art-type type-q">Cuantitativo · Cuasiexperimental</div>
+        <h4>Efecto de un programa de intervención con tecnología en el aprendizaje de matemáticas en secundaria</h4>
+        <div class="art-meta">Coll, C. et al. (2019) · Revista de Educación · España</div>
+        <p class="art-desc">Compara el rendimiento de dos grupos de estudiantes — uno con herramientas digitales interactivas y otro con enseñanza tradicional — durante un semestre académico.</p>
+        <div class="art-detail"><strong>Diseño específico</strong>Cuasiexperimental con pretest-postest, grupos ya conformados en dos aulas.</div>
+        <div class="art-detail"><strong>Instrumento</strong>Prueba estandarizada PISA adaptada; análisis mediante ANCOVA con SPSS.</div>
+        <div class="art-detail"><strong>Hallazgo</strong>El grupo con intervención tecnológica obtuvo mejoras estadísticamente significativas (p &lt; .05) en resolución de problemas algebraicos.</div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-type type-q">Cuantitativo · Correlacional</div>
+        <h4>Relación entre bienestar psicológico y rendimiento académico en universitarios latinoamericanos</h4>
+        <div class="art-meta">García-Ros, R. et al. (2021) · Psicología Educativa · Redalyc</div>
+        <p class="art-desc">Investigación transversal que examina la correlación entre dimensiones del bienestar psicológico y el promedio académico en estudiantes de Colombia, México y Argentina (n = 1.240).</p>
+        <div class="art-detail"><strong>Diseño específico</strong>No experimental, transversal, correlacional multivariable.</div>
+        <div class="art-detail"><strong>Instrumento</strong>Escala de Bienestar Psicológico de Ryff (39 ítems, Likert 6 puntos, adaptación iberoamericana).</div>
+        <div class="art-detail"><strong>Hallazgo</strong>La dimensión "propósito de vida" fue el predictor más fuerte del rendimiento académico (β = .41, p &lt; .001).</div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-type type-q">Cuantitativo · Longitudinal</div>
+        <h4>Trayectorias de adopción de inteligencia artificial en pymes colombianas: estudio panel 2019–2023</h4>
+        <div class="art-meta">Vargas, M. &amp; Torres, J. (2023) · Innovar · Universidad Nacional</div>
+        <p class="art-desc">Seguimiento de 180 pymes colombianas durante cuatro años para analizar los factores que predicen la adopción exitosa de herramientas de IA en sus procesos productivos.</p>
+        <div class="art-detail"><strong>Diseño específico</strong>Longitudinal tipo panel con mediciones anuales (2019–2023).</div>
+        <div class="art-detail"><strong>Instrumento</strong>Encuesta estructurada de 52 ítems + datos secundarios de registros financieros; regresión de efectos fijos.</div>
+        <div class="art-detail"><strong>Hallazgo</strong>La capacitación del talento humano fue el factor más determinante de adopción exitosa, por encima del presupuesto disponible.</div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-type type-ql">Cualitativo · Fenomenológico</div>
+        <h4>La experiencia vivida del teletrabajo en docentes universitarios durante la pandemia por COVID-19</h4>
+        <div class="art-meta">Ramírez, L. et al. (2022) · Educación y Sociedad · Redalyc</div>
+        <p class="art-desc">Investigación fenomenológica hermenéutica que exploró el significado del teletrabajo forzado para 18 docentes universitarios de Colombia durante el confinamiento.</p>
+        <div class="art-detail"><strong>Diseño específico</strong>Fenomenológico hermenéutico (Gadamer); muestreo intencional por saturación teórica.</div>
+        <div class="art-detail"><strong>Instrumento</strong>Entrevistas en profundidad semiestructuradas (60–90 min), análisis con Atlas.ti mediante codificación temática.</div>
+        <div class="art-detail"><strong>Hallazgo</strong>Emergieron tres categorías centrales: "la invasión del hogar", "el cuerpo agotado" y "la reinvención pedagógica".</div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-type type-ql">Cualitativo · Estudio de caso</div>
+        <h4>Prácticas de gestión del conocimiento en una startup de tecnología en Medellín</h4>
+        <div class="art-meta">Ospina, C. &amp; Herrera, R. (2020) · Cuadernos de Administración · Javeriana</div>
+        <p class="art-desc">Estudio de caso único que analizó cómo una startup del ecosistema tecnológico de Medellín gestiona, codifica y transfiere el conocimiento tácito de sus desarrolladores de software.</p>
+        <div class="art-detail"><strong>Diseño específico</strong>Estudio de caso único instrumental (Stake, 1995); triangulación de fuentes.</div>
+        <div class="art-detail"><strong>Instrumento</strong>Observación participante (60 h), entrevistas (n = 12), análisis documental (manuales, wikis, correos).</div>
+        <div class="art-detail"><strong>Hallazgo</strong>La cultura de "aprendizaje por pares" resultó más efectiva que los sistemas formales de documentación.</div>
+      </div>
+
+      <div class="art-card">
+        <div class="art-type type-mix">Mixto · Secuencial Exploratorio</div>
+        <h4>Factores de deserción estudiantil en programas virtuales: un estudio mixto</h4>
+        <div class="art-meta">Montoya, A. et al. (2021) · Apertura · U. de Guadalajara</div>
+        <p class="art-desc">Diseño mixto en dos fases: primero cualitativo (entrevistas a desertores) para identificar categorías, luego cuantitativo (encuesta a 450 estudiantes) para medir su prevalencia.</p>
+        <div class="art-detail"><strong>Diseño específico</strong>Mixto secuencial exploratorio (QUAL → quant); los datos cualitativos informan el instrumento cuantitativo.</div>
+        <div class="art-detail"><strong>Instrumento</strong>Entrevistas (fase 1, n = 20) + encuesta Likert diseñada a partir de categorías emergentes (fase 2, n = 450).</div>
+        <div class="art-detail"><strong>Hallazgo</strong>La "desconexión emocional con el programa" predijo el 34% de la varianza en deserción.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- TÉCNICAS E INSTRUMENTOS -->
+<section id="tecnicas">
+  <div class="wrap">
+    <div class="sec-eyebrow">07 — Técnicas e Instrumentos</div>
+    <h2>Principales técnicas de recolección de datos</h2>
+    <p>La elección del instrumento de recolección de datos debe estar alineada con el diseño, el enfoque y la naturaleza del fenómeno estudiado. No existe un instrumento universalmente superior: cada uno tiene fortalezas y limitaciones que el investigador debe conocer y declarar.</p>
+
+    <div class="tech-grid">
+      <div class="tech-item">
+        <h4>Encuesta / Cuestionario</h4>
+        <p>Recoge datos estandarizados de muestras grandes. Permite análisis estadístico. Clave en diseños cuantitativos descriptivos y correlacionales.</p>
+      </div>
+      <div class="tech-item">
+        <h4>Experimento de laboratorio</h4>
+        <p>Manipulación controlada de variables. Permite establecer causalidad. Propio de diseños experimentales y cuasiexperimentales.</p>
+      </div>
+      <div class="tech-item">
+        <h4>Entrevista en profundidad</h4>
+        <p>Diálogo abierto para explorar experiencias y significados. Instrumento central en fenomenología y teoría fundamentada.</p>
+      </div>
+      <div class="tech-item">
+        <h4>Grupo Focal</h4>
+        <p>Discusión guiada con un grupo homogéneo. Útil para explorar percepciones colectivas y consensos o disensos sociales.</p>
+      </div>
+      <div class="tech-item">
+        <h4>Observación</h4>
+        <p>Registro sistemático del comportamiento en su contexto natural. Puede ser participante (etnografía) o no participante.</p>
+      </div>
+      <div class="tech-item">
+        <h4>Análisis Documental</h4>
+        <p>Revisión y análisis de documentos existentes (actas, registros, publicaciones). Complementa otros métodos o actúa como fuente principal.</p>
+      </div>
+      <div class="tech-item">
+        <h4>Escalas y Tests</h4>
+        <p>Instrumentos estandarizados y validados para medir constructos psicológicos, actitudes o habilidades. Requieren validez y confiabilidad demostradas.</p>
+      </div>
+      <div class="tech-item">
+        <h4>Datos Visuales y Narrativas</h4>
+        <p>Fotografías, diarios, historias de vida. Usados en etnografía e investigación-acción para capturar dimensiones no verbales de la experiencia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="wrap">
+    <div class="sec-eyebrow">08 — Recursos Audiovisuales</div>
+    <h2>Videos recomendados por tipo de diseño</h2>
+    <p>Los siguientes videos han sido seleccionados para ilustrar de manera didáctica cada uno de los tres enfoques metodológicos. Se puede acceder a ellos directamente desde aquí.</p>
+
+    <div class="video-grid">
+
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/iwPsmNASGow"
+          title="Diseño de Investigación Cuantitativo"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+        <div class="video-info">
+          <div class="video-tag">Cuantitativo</div>
+          <h4>Diseño de Investigación Cuantitativo</h4>
+          <p>Explicación de los diseños experimentales, cuasiexperimentales y no experimentales con ejemplos aplicados.</p>
+        </div>
+      </div>
+
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/0YyyyT38mo4"
+          title="Diseños de Investigación Cualitativa"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+        <div class="video-info">
+          <div class="video-tag">Cualitativo</div>
+          <h4>Diseños de Investigación Cualitativa</h4>
+          <p>Recorrido por los principales abordajes cualitativos: fenomenología, etnografía, estudio de caso y teoría fundamentada.</p>
+        </div>
+      </div>
+
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/05m4b4BIJZs"
+          title="Diseño de Investigación Mixta"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+        <div class="video-info">
+          <div class="video-tag">Mixto</div>
+          <h4>Diseño de Investigación Mixta</h4>
+          <p>Explicación de cómo se integran los enfoques cuantitativo y cualitativo en un mismo estudio, con sus modalidades más comunes.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- RECURSOS ACADÉMICOS -->
+<section id="recursos">
+  <div class="wrap">
+    <div class="sec-eyebrow">09 — Recursos Académicos</div>
+    <h2>Páginas y bases de datos recomendadas</h2>
+    <p>Para profundizar en cada tipo de diseño, se recomiendan las siguientes plataformas académicas de acceso abierto y los textos de referencia del módulo.</p>
+
+    <ul class="links-list">
+      <li>
+        <span class="link-cat">PDF</span>
+        <div>
+          <a href="https://bellasartes.upn.edu.co/wp-content/uploads/2024/11/METODOLOGIA-DE-LA-INVESTIGACION-Sampieri-Mendoza-2018.pdf" target="_blank" rel="noopener">Hernández-Sampieri &amp; Mendoza (2018) — Texto completo en PDF</a>
+          <small>Metodología de la investigación. Las rutas cuantitativa, cualitativa y mixta. McGraw-Hill. Texto de referencia central del módulo.</small>
+        </div>
+      </li>
+      <li>
+        <span class="link-cat">PDF</span>
+        <div>
+          <a href="https://edicionesdelau.com/wp-content/uploads/2018/09/Anexos-Metodologia_%C3%91aupas_5aEd.pdf" target="_blank" rel="noopener">Ñaupas Paitán et al. (2018) — Anexos en PDF</a>
+          <small>Metodología de la investigación cuantitativa-cualitativa y redacción de tesis, 5.ª ed. Ediciones de la U.</small>
+        </div>
+      </li>
+      <li>
+        <span class="link-cat">Base</span>
+        <div>
+          <a href="https://www.redalyc.org" target="_blank" rel="noopener">Redalyc — Red de Revistas Científicas de América Latina</a>
+          <small>Acceso abierto a miles de artículos en español. Permite filtrar por área temática, país y año.</small>
+        </div>
+      </li>
+      <li>
+        <span class="link-cat">Base</span>
+        <div>
+          <a href="https://scielo.org" target="_blank" rel="noopener">SciELO — Scientific Electronic Library Online</a>
+          <small>Biblioteca digital de revistas científicas iberoamericanas. Cobertura amplia en educación, salud y ciencias sociales.</small>
+        </div>
+      </li>
+      <li>
+        <span class="link-cat">Base</span>
+        <div>
+          <a href="https://dialnet.unirioja.es" target="_blank" rel="noopener">Dialnet — Portal de difusión de producción científica hispana</a>
+          <small>Más de 10 millones de documentos en español. Útil para encontrar tesis y artículos sobre metodología.</small>
+        </div>
+      </li>
+      <li>
+        <span class="link-cat">Base</span>
+        <div>
+          <a href="https://scholar.google.com" target="_blank" rel="noopener">Google Scholar — Buscador de literatura académica</a>
+          <small>Motor de búsqueda para artículos, tesis y libros académicos. Permite filtrar por año y ordenar por número de citas.</small>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- REFERENCIAS -->
+<section id="referencias" class="section-dark">
+  <div class="wrap">
+    <div class="sec-eyebrow">10 — Referencias</div>
+    <h2>Referencias bibliográficas</h2>
+    <p style="margin-bottom:28px;font-size:.88rem;">Formato APA 7.ª edición.</p>
+
+    <div class="ref-item">Hernández-Sampieri, R. y Mendoza Torres, C. P. (2018). <em>Metodología de la investigación. Las rutas cuantitativa, cualitativa y mixta.</em> McGraw-Hill Interamericana Editores.</div>
+    <div class="ref-item">Ñaupas Paitán, H., Valdivia Dueñas, M. R., Palacios Vilela, J. J. y Romero Delgado, H. E. (2018). <em>Metodología de la investigación cuantitativa-cualitativa y redacción de tesis</em> (5.ª ed.). Ediciones de la U.</div>
+    <div class="ref-item">Coll, C. et al. (2019). Efecto de un programa de intervención con tecnología en el aprendizaje de matemáticas. <em>Revista de Educación,</em> (384), 145–172.</div>
+    <div class="ref-item">García-Ros, R. et al. (2021). Bienestar psicológico y rendimiento académico en universitarios latinoamericanos. <em>Psicología Educativa,</em> 27(2), 89–101. https://doi.org/10.5093/psed2021a7</div>
+    <div class="ref-item">Ramírez, L. et al. (2022). La experiencia vivida del teletrabajo en docentes universitarios durante la pandemia. <em>Educación y Sociedad,</em> 20(1), 33–52.</div>
+    <div class="ref-item">Ospina, C. y Herrera, R. (2020). Gestión del conocimiento en una startup de tecnología en Medellín. <em>Cuadernos de Administración,</em> 33, e2017. https://doi.org/10.11144/Javeriana.cao33.pgcs</div>
+    <div class="ref-item">Montoya, A. et al. (2021). Factores de deserción estudiantil en programas virtuales: un estudio mixto. <em>Apertura,</em> 13(1), 6–21. https://doi.org/10.32870/Ap.v13n1.1967</div>
+    <div class="ref-item">Vargas, M. y Torres, J. (2023). Trayectorias de adopción de IA en pymes colombianas. <em>Innovar,</em> 33(87), 45–62.</div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <span>Juan David Yanayaco Sáenz</span> &nbsp;·&nbsp; Ingeniería en Ciencia de Datos &nbsp;·&nbsp; Blog Académico — Diseños de Investigación &nbsp;·&nbsp; 2026
+</footer>
+
+
+<script>
+  function toggleAccord(el) {
+    el.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
